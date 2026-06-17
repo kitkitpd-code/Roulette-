@@ -1,0 +1,191 @@
+index.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amburg Roulette Game</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f5f5f5;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    color:#003366;
+}
+
+.screen{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+button{
+    padding:12px 20px;
+    margin:8px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#wheel{
+    width:250px;
+    height:250px;
+    border:10px solid #333;
+    border-radius:50%;
+    margin:20px auto;
+    background:conic-gradient(
+        red 0deg 51deg,
+        orange 51deg 102deg,
+        yellow 102deg 153deg,
+        green 153deg 204deg,
+        cyan 204deg 255deg,
+        blue 255deg 306deg,
+        purple 306deg 360deg
+    );
+    transition: transform 4s ease-out;
+}
+
+.pointer{
+    font-size:40px;
+    color:red;
+}
+</style>
+</head>
+<body>
+
+<div id="welcome" class="screen active">
+    <h1>Welcome Amburg Students</h1>
+    <button onclick="startGame()">Start Play</button>
+</div>
+
+<div id="categories" class="screen">
+    <h2>Select a Category</h2>
+
+    <button onclick="openChoices('hoeren')">Hören</button>
+    <button onclick="openChoices('lesen')">Lesen</button>
+    <button onclick="openChoices('schreiben')">Schreiben</button>
+</div>
+
+<div id="choices" class="screen">
+    <h2 id="categoryTitle"></h2>
+
+    <div id="numberButtons"></div>
+
+    <div class="pointer">▼</div>
+    <div id="wheel"></div>
+
+    <br>
+    <button onclick="backToCategories()">Back</button>
+</div>
+
+<script>
+
+let currentCategory = "";
+
+const links = {
+
+    hoeren: {
+        1: "https://example.com/hoeren1",
+        2: "https://example.com/hoeren2",
+        3: "https://example.com/hoeren3",
+        4: "https://example.com/hoeren4",
+        5: "https://example.com/hoeren5",
+        6: "https://example.com/hoeren6",
+        7: "https://example.com/hoeren7"
+    },
+
+    lesen: {
+        1: "https://example.com/lesen1",
+        2: "https://example.com/lesen2",
+        3: "https://example.com/lesen3",
+        4: "https://example.com/lesen4",
+        5: "https://example.com/lesen5",
+        6: "https://example.com/lesen6",
+        7: "https://example.com/lesen7"
+    },
+
+    schreiben: {
+        1: "https://example.com/schreiben1",
+        2: "https://example.com/schreiben2",
+        3: "https://example.com/schreiben3",
+        4: "https://example.com/schreiben4",
+        5: "https://example.com/schreiben5",
+        6: "https://example.com/schreiben6",
+        7: "https://example.com/schreiben7"
+    }
+};
+
+function startGame(){
+    document.getElementById("welcome").classList.remove("active");
+    document.getElementById("categories").classList.add("active");
+}
+
+function openChoices(category){
+
+    currentCategory = category;
+
+    document.getElementById("categories").classList.remove("active");
+    document.getElementById("choices").classList.add("active");
+
+    document.getElementById("categoryTitle").innerText =
+        category.toUpperCase();
+
+    const container = document.getElementById("numberButtons");
+    container.innerHTML = "";
+
+    for(let i=1;i<=7;i++){
+
+        const btn = document.createElement("button");
+        btn.innerText = i;
+
+        btn.onclick = () => spinWheel(i);
+
+        container.appendChild(btn);
+    }
+}
+
+function backToCategories(){
+    document.getElementById("choices").classList.remove("active");
+    document.getElementById("categories").classList.add("active");
+}
+
+function spinWheel(choice){
+
+    const wheel = document.getElementById("wheel");
+
+    const rotation = 3600 + Math.floor(Math.random()*360);
+
+    wheel.style.transform = `rotate(${rotation}deg)`;
+
+    setTimeout(() => {
+
+        const url = links[currentCategory][choice];
+
+        if(url){
+            window.location.href = url;
+        }
+
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
+```
